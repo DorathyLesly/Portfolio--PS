@@ -1,0 +1,329 @@
+.ps-glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.ps-glass-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.ps-glass-container {
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ps-glass-button {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+
+.ps-glass-button:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 15px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ps-fade-in {
+  animation: fadeIn 0.7s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ps-slide-in-left {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ps-slide-in-right {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+@keyframes blink {
+  0%, 100% { 
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  }
+  50% { 
+    opacity: 0.7;
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.animate-blink {
+  animation: blink 2s infinite;
+}
+
+/* Update to white background */
+.white-background {
+  background: #ffffff;
+}
+
+/* Fix white space issue */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* Ensure no scrollbars appear */
+body {
+  overflow-x: hidden;
+}
+
+/* Floating animation for cards */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-animation {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Glowing effect */
+.glow-effect {
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.glow-effect:hover {
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Section animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+/* Staggered animations */
+.staggered-animation > * {
+  opacity: 0;
+}
+
+.staggered-animation > *:nth-child(1) {
+  animation: fadeIn 0.5s ease-out 0.1s forwards;
+}
+
+.staggered-animation > *:nth-child(2) {
+  animation: fadeIn 0.5s ease-out 0.2s forwards;
+}
+
+.staggered-animation > *:nth-child(3) {
+  animation: fadeIn 0.5s ease-out 0.3s forwards;
+}
+
+.staggered-animation > *:nth-child(4) {
+  animation: fadeIn 0.5s ease-out 0.4s forwards;
+}
+
+.staggered-animation > *:nth-child(5) {
+  animation: fadeIn 0.5s ease-out 0.5s forwards;
+}
+
+/* Background elements */
+.background-elements::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.05) 0%, transparent 70%);
+  transform: rotate(30deg);
+  z-index: -1;
+}
+
+.background-elements::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  right: 10%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.05) 0%, transparent 70%);
+  filter: blur(50px);
+  z-index: -1;
+}
+
+/* Animated background icons */
+.background-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.background-icon {
+  position: absolute;
+  opacity: 0;
+  color: rgba(59, 130, 246, 0.2);
+  animation: popInIcon 8s infinite ease-in-out;
+}
+
+@keyframes popInIcon {
+  0% {
+    opacity: 0;
+    transform: translateY(100vh) scale(0.5);
+  }
+  10% {
+    opacity: 0.7;
+    transform: translateY(0) scale(1);
+  }
+  90% {
+    opacity: 0.7;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) scale(0.5);
+  }
+}
+
+/* Additional icon animations */
+@keyframes floatIcon {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes floatIcon2 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(30px, -20px) rotate(10deg);
+  }
+  66% {
+    transform: translate(-20px, 30px) rotate(-10deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.floating-icon {
+  animation: floatIcon 6s infinite ease-in-out;
+}
+
+.floating-icon-2 {
+  animation: floatIcon2 8s infinite ease-in-out;
+}
+
+/* Different animation timings */
+.icon-delay-1 {
+  animation-delay: 0.5s;
+}
+
+.icon-delay-2 {
+  animation-delay: 1s;
+}
+
+.icon-delay-3 {
+  animation-delay: 1.5s;
+}
+
+.icon-delay-4 {
+  animation-delay: 2s;
+}
+
+.icon-delay-5 {
+  animation-delay: 2.5s;
+}
+
+.icon-delay-6 {
+  animation-delay: 3s;
+}
+
+.icon-delay-7 {
+  animation-delay: 3.5s;
+}
+
+.icon-delay-8 {
+  animation-delay: 4s;
+}
+
+.icon-delay-9 {
+  animation-delay: 4.5s;
+}
+
+.icon-delay-10 {
+  animation-delay: 5s;
+}
