@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PS Module - Week Details</title>
+    <style>
+      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#111;background:#f7f7fb;padding:24px}
+      .card{max-width:900px;margin:24px auto;background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(16,24,40,.08);overflow:hidden}
+      .hero{height:320px;background-size:cover;background-position:center}
+      .content{padding:20px}
+      .title{font-size:20px;font-weight:700;margin-bottom:6px}
+      .meta{color:#666;margin-bottom:12px}
+      .activity{white-space:pre-wrap;font-size:16px}
+      .actions{display:flex;gap:8px;margin-top:16px}
+      .btn{padding:10px 14px;border-radius:8px;text-decoration:none;display:inline-block}
+      .btn-primary{background:#6d28d9;color:#fff}
+      .btn-secondary{background:#e6e6ee;color:#111}
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div id="hero" class="hero"></div>
+      <div class="content">
+        <div id="title" class="title">Week</div>
+        <div id="meta" class="meta"></div>
+        <div id="activity" class="activity"></div>
+        <div class="actions">
+          <a id="back" class="btn btn-secondary" href="/">Back</a>
+          <a id="openEdit" class="btn btn-primary" href="#">Open in Portfolio (edit)</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function getQueryParam(name){
+        const url = new URL(window.location.href);
+        return url.searchParams.get(name);
+      }
+      const id = Number(getQueryParam('id')) || 1;
+      const STORAGE_KEY = 'psModuleWeeks';
+
+      const defaultActivities = [
+        { id:1,title:'Week 1',activity:'Introduction to Professional Skills',image:'/icons/introduction.jpg'},
+        { id:2,title:'Week 2',activity:'Crafting An Effective CV',image:'/icons/cv.jpg'},
+        { id:3,title:'Week 3',activity:'Mock Interview Session',image:'/icons/interview.jpg'},
+        { id:4,title:'Week 4',activity:'Interview Preparation',image:'/icons/interview-prep.jpg'},
+        { id:5,title:'Week 5',activity:'Writing Professional Emails',image:'/icons/email.jpg'},
+        { id:6,title:'Week 6',activity:'Professional Phone Conversations',image:'/icons/phone.jpg'},
+        { id:7,title:'Week 7',activity:'Professional Dining Etiquette',image:'/icons/dining.jpg'},
+        { id:8,title:'Week 8',activity:'Emotional Intelligence',image:'/icons/emotional.jpg'},
+        { id:9,title:'Week 9',activity:'Portfolio Management',image:'/icons/portfolio.jpg'},
+        { id:10,title:'Week 10',activity:'Writing & Identifying Abstracts',image:'/icons/writing.jpg'},
+        { id:11,title:'Week 11',activity:'Meeting Terminology & Conduct',image:'/icons/meeting.jpg'},
+        { id:12,title:'Week 12',activity:'Our Food Fiesta',image:'/icons/food.jpg'}
+      ];
+
+      let weeks = defaultActivities;
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw){
+          const parsed = JSON.parse(raw);
+          if(Array.isArray(parsed) && parsed.length===defaultActivities.length){
+            weeks = parsed;
+          }
+        }
+      }catch(e){/*ignore*/}
+
+      const week = weeks.find(w=>w.id===id) || defaultActivities[0];
+      document.getElementById('title').textContent = week.title;
+      document.getElementById('meta').textContent = `Session ID: ${week.id}`;
+      document.getElementById('activity').textContent = week.activity;
+      const hero = document.getElementById('hero');
+      hero.style.backgroundImage = `url(${week.image})`;
+
+      // Link back to page and optionally scroll to the card
+      const openEdit = document.getElementById('openEdit');
+      openEdit.href = `/#ps-module`;
+    </script>
+  </body>
+</html>
